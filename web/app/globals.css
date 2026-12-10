@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #202742;
+  --color-muted: #53617a;
+  --color-canvas: #f3f5fa;
+  --color-line: #dce2ee;
+  --color-accent: #403a91;
+  --font-sans: system-ui, sans-serif;
+}
+
+body { @apply bg-canvas text-ink antialiased; }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 3px solid #5d52c4; outline-offset: 3px; }

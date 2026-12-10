@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17
+    command: ["postgres", "-c", "timezone=Asia/Kolkata"]
+    environment:
+      POSTGRES_DB: courtflow
+      POSTGRES_USER: courtflow
+      POSTGRES_PASSWORD: courtflow
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "courtflow", "-d", "courtflow"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - courtflow_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+volumes:
+  courtflow_data:
